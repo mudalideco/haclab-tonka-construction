@@ -2,6 +2,7 @@
 
 import { SplitReveal } from "@/components/primitives/SplitReveal";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const ABOUT_IMAGE =
   "https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?q=80&w=1200&auto=format&fit=crop";
@@ -70,10 +71,12 @@ export function AboutSection() {
             viewport={{ once: true }}
             transition={{ duration: 1, ease: "circ.out" }}
           >
-            <img
+            <Image
               src={ABOUT_IMAGE}
               alt="Tonka Construction team at work"
-              className="h-full w-full object-cover"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </motion.div>
         </div>

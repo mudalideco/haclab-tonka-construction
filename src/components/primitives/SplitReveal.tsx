@@ -60,7 +60,7 @@ export function SplitReveal({
   }, [type, stagger, duration, ease]);
 
   return (
-    <Tag ref={ref as any} className={className}>
+    <Tag ref={ref} className={className}>
       {children}
     </Tag>
   );

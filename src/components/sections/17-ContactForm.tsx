@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
-import { Send, Phone, MessageCircle, Mail } from "lucide-react";
+import { Send, Phone, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
 const projectTypes = [

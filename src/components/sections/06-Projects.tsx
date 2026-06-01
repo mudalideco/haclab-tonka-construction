@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import { Section, SectionHeader } from "@/components/ui/section";
-import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import Image from "next/image";
 
 const PROJECT_IMG_1 =
   "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop";
@@ -79,12 +78,14 @@ export function ProjectsSection() {
             }}
           >
             <div className="aspect-[4/3] overflow-hidden">
-              <img
+              <Image
                 src={project.image}
                 alt={project.title}
-                className={`h-full w-full object-cover transition-all duration-500 ${
+                fill
+                className={`object-cover transition-all duration-500 ${
                   hoveredIdx === idx ? "scale-110" : "scale-100"
                 }`}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
             </div>
             <div className="p-5">
@@ -119,9 +120,11 @@ export function ProjectsSection() {
             </svg>
           </button>
           <div className="max-w-4xl max-h-[80vh]" onClick={(e) => e.stopPropagation()}>
-            <img
+            <Image
               src={projects[lightboxIdx].image}
               alt={projects[lightboxIdx].title}
+              width={800}
+              height={600}
               className="max-h-[70vh] w-auto rounded-lg object-contain"
             />
             <p className="mt-4 text-center text-white text-lg font-heading font-semibold">

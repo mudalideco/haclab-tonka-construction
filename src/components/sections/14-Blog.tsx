@@ -4,6 +4,7 @@ import { Section, SectionHeader } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 
 const BLOG_IMG_1 =
   "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600&auto=format&fit=crop";
@@ -48,10 +49,12 @@ export function BlogSection() {
             transition={{ duration: 0.4, delay: idx * 0.1 }}
           >
             <div className="aspect-[16/9] overflow-hidden">
-              <img
+              <Image
                 src={post.image}
                 alt={post.title}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 33vw"
               />
             </div>
             <div className="p-5">

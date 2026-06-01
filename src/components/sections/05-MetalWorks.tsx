@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { SplitReveal } from "@/components/primitives/SplitReveal";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const METAL_IMAGE =
   "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop";
@@ -19,10 +19,12 @@ export function MetalWorksSection() {
             viewport={{ once: true }}
             transition={{ duration: 1, ease: "circ.out" }}
           >
-            <img
+            <Image
               src={METAL_IMAGE}
               alt="Metal fabrication and welding at Tonka Construction"
-              className="h-full w-full object-cover"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </motion.div>
 
@@ -60,14 +62,12 @@ export function MetalWorksSection() {
             </ul>
 
             <div className="mt-8">
-              <Button
-                variant="primary"
-                size="lg"
-                as="a"
+              <a
                 href="#contact"
+                className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-base font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
               >
                 Request Custom Fabrication
-              </Button>
+              </a>
             </div>
           </div>
         </div>
